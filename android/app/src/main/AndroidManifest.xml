@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:name=".G2BridgeApp"
+        android:allowBackup="false"
+        android:icon="@android:drawable/stat_sys_data_bluetooth"
+        android:label="G2 Bridge"
+        android:supportsRtl="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+          코어의 BridgeService에 모듈이 쓰는 포그라운드 타입을 모두 합쳐 선언한다.
+          새 모듈이 타입을 쓰면(예: location) 여기에 추가한다.
+        -->
+        <service
+            android:name="com.charles.g2bridge.core.BridgeService"
+            android:foregroundServiceType="specialUse|camera"
+            tools:replace="android:foregroundServiceType" />
+    </application>
+</manifest>
